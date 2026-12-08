@@ -1,0 +1,63 @@
+name: Daily AI/Tech Briefing
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'KST date (YYYY-MM-DD), defaults to yesterday'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TZ: Asia/Seoul
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Resolve briefing date
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        shell: python
+        run: |
+          import datetime as dt
+          import os
+          value = os.environ["REQUESTED_DATE"]
+          day = dt.date.fromisoformat(value) if value else dt.date.today() - dt.timedelta(days=1)
+          if value and value != day.isoformat():
+              raise ValueError("Expected YYYY-MM-DD")
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              print(f"DAY={day}", file=output)
+      - run: python -m briefing.collector --date "$DAY"
+      - run: python -m briefing.summarizer --in "data/raw/$DAY.json"
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Queue local backfill and publish to Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
+          WEKNORA_URL: http://127.0.0.1:1
+        run: python -m briefing.writers --in "data/briefing/$DAY.json" > "$RUNNER_TEMP/writer.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && env.DAY != '' }}
+        with:
+          name: daily-${{ env.DAY }}-${{ github.run_attempt }}
+          path: |
+            data/raw/*.json
+            data/briefing/*.json
+            data/pending/*.json
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          page=$(jq -er '.notion_page_id | strings | select(length > 0)' "$RUNNER_TEMP/writer.json")
+          python -m briefing.notifier --briefing "data/briefing/$DAY.json" --notion-url "https://www.notion.so/${page//-/}"
