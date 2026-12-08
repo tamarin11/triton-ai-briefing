@@ -242,3 +242,22 @@ def test_truncated_body_can_be_retried(monkeypatch, tmp_path):
     response.choices[0].finish_reason = "stop"
     assert translator.translate_body("article", item_id="id") == "일부 번역"
     assert len(fake.requests) == 2
+
+
+def test_no_body_skips_fetch_and_counts_categories(monkeypatch, tmp_path):
+    from briefing.summarizer.__main__ import main
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(openai_client, "OpenAI",
+                        lambda **kwargs: FakeClient(lambda **opts: chat_response()))
+    monkeypatch.setattr("briefing.summarizer.__main__.fetch_body",
+                        lambda url: pytest.fail("--no-body fetched an article"))
+    path = tmp_path / "input.json"
+    path.write_text(json.dumps({"date": "2026-12-07", "items": [make_item("1", "MCP agents")]}))
+    monkeypatch.setattr("sys.argv", ["summarizer", "--in", str(path), "--out", str(tmp_path),
+                                     "--no-body", "--limit", "1"])
+    main()
+    data = json.loads((tmp_path / "2026-12-07.json").read_text())
+    assert data["important"][0]["body_ko"] == ""
+    assert data["important"][0]["category"] == "agent"
+    assert data["stats"]["categories"] == {"agent": 1}

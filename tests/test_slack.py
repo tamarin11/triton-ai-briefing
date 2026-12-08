@@ -10,3 +10,15 @@ def test_sections(tmp_path):
                                                    *(["section"] * 5), "divider", "context"]
     assert "🧠 제목*\n첫 문장.\n" in blocks[3]["text"]["text"]
     assert summary_first_line("가"*201) == "가"*200
+
+
+def test_backlog_warning_and_notion_url(tmp_path):
+    import pytest
+
+    for day in ("05", "06", "07"):
+        (tmp_path / f"2026-12-{day}.json").touch()
+    data = dict(date="2026-12-07", important=[], regular=[])
+    blocks = payload(data, "https://example.org/page", tmp_path)["blocks"]
+    assert "대기 3일치" in blocks[-1]["elements"][0]["text"]
+    with pytest.raises(ValueError):
+        payload(data, "http://example.org/page", tmp_path)
