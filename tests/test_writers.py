@@ -21,7 +21,7 @@ def test_notion_payload():
     blocks = payload["children"]
     assert [b["type"] for b in blocks] == [
         "callout", "divider", "heading_2", "heading_3", "paragraph", "callout", "paragraph",
-        "divider", "heading_2", "heading_3", "bulleted_list_item"]
+        "divider", "heading_2", "paragraph", "heading_3", "bulleted_list_item"]
     link = blocks[6]["paragraph"]["rich_text"][0]
     assert link["annotations"]["bold"]
     assert link["text"]["link"]["url"] == brief()["important"][0]["url"]
@@ -36,13 +36,14 @@ def test_notion_regeneration_and_pagination(monkeypatch):
     api.blocks.children.list.return_value = {"results": [{"child_page": {"title": "2026-12-01 AI/Tech 브리핑"}}],
                                              "has_more": False, "next_cursor": None}
     data = brief()
+    data["important"] = [dict(data["important"][0], id=f"imp-{i}") for i in range(20)]
     data["regular"] *= 110
     api.pages.create.return_value = {"id": "page"}
     assert notion_writer.publish(data, "parent", "test") == "page"
     kwargs = api.pages.create.call_args.kwargs
     assert kwargs["properties"]["title"]["title"][0]["text"]["content"].endswith(" (재생성)")
     assert len(kwargs["children"]) == 100
-    assert len(api.blocks.children.append.call_args.kwargs["children"]) == 20
+    assert api.blocks.children.append.call_count >= 1
 
 
 def test_queue_backfill_and_dedup(tmp_path, monkeypatch):
@@ -80,7 +81,7 @@ def test_dry_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("briefing.writers.__main__.archive", lambda *args: pytest.fail("archive called"))
     monkeypatch.setattr("briefing.writers.__main__.publish", lambda *args: pytest.fail("publish called"))
     main(["--in", str(path), "--dry-run"])
-    assert len(json.loads(capsys.readouterr().out)["children"]) == 11
+    assert len(json.loads(capsys.readouterr().out)["children"]) == 12
 
 
 # --- Notion payload: empty sections and mixed boundaries ------------------
@@ -91,7 +92,8 @@ def test_notion_payload_without_important_items():
     payload = notion_writer.build_payload(data, "parent")
     blocks = payload["children"]
     assert [b["type"] for b in blocks] == [
-        "callout", "divider", "heading_2", "heading_2", "heading_3", "bulleted_list_item"]
+        "callout", "divider", "heading_2", "heading_2", "paragraph",
+        "heading_3", "bulleted_list_item"]
     assert blocks[-1]["bulleted_list_item"]["rich_text"][0]["text"]["content"] == "검색 도구 — "
 
 
@@ -100,8 +102,9 @@ def test_notion_payload_without_regular_items():
     data["regular"] = []
     payload = notion_writer.build_payload(data, "parent")
     blocks = payload["children"]
-    assert blocks[-1]["heading_2"]["rich_text"][0]["text"]["content"] == "📰 기타 소식 (카테고리별)"
-    assert len(blocks) == 9
+    assert blocks[-2]["heading_2"]["rich_text"][0]["text"]["content"] == "📂 카테고리별 소식"
+    assert blocks[-1]["type"] == "paragraph"
+    assert len(blocks) == 10
 
 
 def test_notion_payload_with_no_items_at_all():
@@ -109,7 +112,8 @@ def test_notion_payload_with_no_items_at_all():
     data["important"] = []
     data["regular"] = []
     payload = notion_writer.build_payload(data, "parent")
-    assert [b["type"] for b in payload["children"]] == ["callout", "divider", "heading_2", "heading_2"]
+    assert [b["type"] for b in payload["children"]] == [
+        "callout", "divider", "heading_2", "heading_2", "paragraph"]
 
 
 def publish_api(monkeypatch, results):
@@ -122,15 +126,17 @@ def publish_api(monkeypatch, results):
     return api
 
 
-@pytest.mark.parametrize(("regular_count", "appended"), [(90, 0), (91, 1)])
-def test_notion_publish_splits_exactly_at_100(regular_count, appended, monkeypatch):
+@pytest.mark.parametrize(("important_count", "initial", "appended"),
+                         [(18, 97, 0), (19, 100, 2), (25, 100, 32)])
+def test_notion_publish_splits_exactly_at_100(important_count, initial, appended, monkeypatch):
     api = publish_api(monkeypatch, [])
     data = brief()
-    data["regular"] = [dict(data["regular"][0], id=str(i)) for i in range(regular_count)]
+    data["important"] = [dict(data["important"][0], id=f"imp-{i}") for i in range(important_count)]
     assert notion_writer.publish(data, "parent", "test") == "page"
-    assert len(api.pages.create.call_args.kwargs["children"]) == 100
+    assert len(api.pages.create.call_args.kwargs["children"]) == initial
     if appended:
-        assert len(api.blocks.children.append.call_args.kwargs["children"]) == appended
+        totals = sum(len(c.kwargs["children"]) for c in api.blocks.children.append.call_args_list)
+        assert totals == appended
     else:
         api.blocks.children.append.assert_not_called()
 

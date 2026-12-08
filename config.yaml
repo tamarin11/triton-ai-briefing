@@ -1,4 +1,5 @@
 TOP_N: 5
+category_top_n: 10
 keyword_weights:
   agent: 2.0
   MoE: 2.0

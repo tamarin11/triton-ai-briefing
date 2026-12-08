@@ -6,9 +6,13 @@ import yaml
 
 
 @lru_cache(maxsize=1)
-def category_config():
+def full_config():
     path = Path(__file__).resolve().parents[2] / "config.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8"))["categories"]
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def category_config():
+    return full_config()["categories"]
 
 
 def classify(item, categories) -> str:
