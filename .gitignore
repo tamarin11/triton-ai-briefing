@@ -5,4 +5,6 @@
 __pycache__/
 .pytest_cache/
 data/raw/*.json
+data/briefing/*.json
+data/briefing/.translations.sqlite3
 /.env
