@@ -1,7 +1,7 @@
 import logging
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, UnicodeDammit
 from readability import Document
 from readability.readability import Unparseable
 
@@ -13,8 +13,15 @@ def fetch_body(url, timeout=15) -> str:
         mime = response.headers.get("Content-Type", "").lower().split(";")[0]
         if mime and mime not in ("text/html", "application/xhtml+xml"):
             raise ValueError("unsupported content type")
-        html = Document(response.text).summary()
-        text = BeautifulSoup(html, "html.parser").get_text("\n", strip=True)
+        encodings = [response.encoding] if "charset=" in response.headers.get("Content-Type", "").lower() else []
+        decoded = UnicodeDammit(response.content, known_definite_encodings=encodings, is_html=True)
+        html = Document(decoded.unicode_markup or "").summary()
+        article = BeautifulSoup(html, "html.parser")
+        for br in article.find_all("br"):
+            br.replace_with("\n")
+        for paragraph in article.find_all(["p", "pre", "li", "h1", "h2", "h3", "h4"]):
+            paragraph.append("\n\n")
+        text = article.get_text().strip()
         if not text:
             raise ValueError("empty article")
         return text[:8000]
