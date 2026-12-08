@@ -1,0 +1,4 @@
+/weknora/.env
+/weknora/.env.tmp.*
+/weknora/data/
+/.agents-work/

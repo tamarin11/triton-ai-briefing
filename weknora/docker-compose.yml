@@ -1,0 +1,64 @@
+name: weknora-local
+services:
+  frontend:
+    image: wechatopenai/weknora-ui:v0.9.1
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-18080}:80"
+    environment:
+      APP_HOST: app
+      APP_PORT: "8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  app:
+    image: wechatopenai/weknora-app:v0.9.1
+    env_file: .env
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in weknora/.env}
+      SYSTEM_AES_KEY: ${SYSTEM_AES_KEY:?set SYSTEM_AES_KEY in weknora/.env}
+      GIN_MODE: release
+      DB_DRIVER: sqlite
+      DB_PATH: /data/files/weknora.db
+      RETRIEVE_DRIVER: sqlite
+      STORAGE_TYPE: local
+      LOCAL_STORAGE_BASE_DIR: /data/files/uploads
+      STREAM_MANAGER_TYPE: memory
+      DOCREADER_ADDR: docreader:50051
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    volumes:
+      - ./data:/data/files
+      - docreader-tmp:/tmp/docreader:ro
+    depends_on:
+      docreader:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 60s
+    restart: unless-stopped
+
+  docreader:
+    image: wechatopenai/weknora-docreader:v0.9.1
+    environment:
+      DOCREADER_IMAGE_OUTPUT_DIR: /tmp/docreader
+    volumes:
+      - docreader-tmp:/tmp/docreader
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=localhost:50051"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  docreader-tmp:
