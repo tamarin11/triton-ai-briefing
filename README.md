@@ -253,3 +253,88 @@ Mac에서 Docker Desktop을 실행한 뒤 저장소 루트에서 다음 명령�
 - **완전 초기화**: `./scripts/weknora-down.sh` 후 `weknora/data/`를 지우고 다시 기동합니다. 이 경우 기존 문서와 설정이 모두 사라집니다.
 
 포트, 볼륨, 환경변수 전체 목록은 [docs/weknora.md](docs/weknora.md)를 참고하세요. 로컬 데모용 SQLite 구성은 공식 서버 이미지의 sqlite 드라이버가 FTS5 없이 빌드되어 **키워드 검색이 비활성화**된 상태로 동작합니다(벡터 검색만 수행). 키워드 검색이 필요하면 [WeKnora v0.9.1](https://github.com/Tencent/WeKnora/tree/v0.9.1)의 Lite 바이너리나 postgres/pgvector 기반 구성을 사용하세요.
+
+## Writers
+
+Summarizer가 만든 `<YYYY-MM-DD>.json`을 읽어 Notion 페이지를 만들고, `important` 항목을 WeKnora
+knowledge base에 적재합니다. WeKnora가 응답하지 않으면 해당 날짜 브리핑을 `data/pending/`에 쌓아 두고,
+다음 실행에서 오래된 날짜부터 순서대로 백필합니다.
+
+### 설치와 환경변수
+
+Collector, Summarizer와 같은 의존성에 `notion-client`가 추가되어 있습니다.
+
+```sh
+pip install -r requirements.txt
+```
+
+저장소 루트의 `.env`에 아래 값을 설정합니다. 실제 키 값을 README, 코드, 로그, 커밋에 넣지 마세요.
+루트 `.env`는 `.gitignore`에 포함되어 있습니다.
+
+```sh
+# .env (저장소 루트)
+NOTION_TOKEN=<your-notion-integration-token>
+NOTION_PARENT_PAGE_ID=<notion-parent-page-id>
+WEKNORA_URL=http://127.0.0.1:18080
+WEKNORA_API_KEY=<your-weknora-api-key>
+WEKNORA_KNOWLEDGE_BASE_ID=<your-knowledge-base-id>
+SLACK_WEBHOOK_URL=<your-slack-webhook-url>
+```
+
+| 변수 | 필수 여부 | 설명 |
+|---|---|---|
+| `NOTION_TOKEN` | 실제 실행 시 필수 | Notion integration token. 만든 페이지의 부모 페이지에 integration을 연결해야 합니다. |
+| `NOTION_PARENT_PAGE_ID` | 실제 실행 시 필수 | 브리핑 페이지를 만들 부모 페이지 ID. `--dry-run`에서는 없으면 `DRY_RUN_PARENT`를 씁니다. |
+| `WEKNORA_URL` | 선택 | WeKnora API 주소. 기본값은 `http://localhost:8080`입니다. 로컬 Compose는 `app`의 8080을 호스트에 게시하지 않고 UI 18080만 열므로 `http://127.0.0.1:18080`을 지정합니다. |
+| `WEKNORA_API_KEY` | `important`가 있을 때 필수 | knowledge API 호출에 `X-API-Key` 헤더로 보냅니다. |
+| `WEKNORA_KNOWLEDGE_BASE_ID` | `important`가 있을 때 필수 | 브리핑을 적재할 knowledge base ID입니다. |
+| `SLACK_WEBHOOK_URL` | 예약 | 알림 채널용으로 예약된 값입니다. 현재 Writers 코드는 이 값을 읽지 않으며, 경고는 실행 결과 JSON의 `alert` 문자열로만 남습니다. |
+
+이미 셸에 설정된 환경변수는 `.env` 값보다 우선합니다. Notion 키가 없으면 실행이 `KeyError`로
+실패하고, WeKnora 키가 없으면 해당 날짜를 `data/pending/`에 남긴 뒤 경고만 출력하고 Notion 게시는
+계속합니다.
+
+### 실행
+
+```sh
+python -m briefing.writers --in data/briefing/2026-12-07.json
+```
+
+- `--in`: Summarizer 출력 JSON 경로 (필수). 이 파일 기준 두 단계 위 디렉터리를 데이터 루트로 사용하므로
+  `data/briefing/<YYYY-MM-DD>.json` 형태를 그대로 넘기세요.
+- 출력 파일은 만들지 않습니다. Notion 게시와 WeKnora 적재가 끝나면
+  `{"notion_page_id": ..., "weknora": {...}}` 한 줄을 표준출력에 남깁니다.
+- 실행 순서는 WeKnora 적재 → Notion 게시입니다. WeKnora가 꺼져 있어도 Notion 게시는 계속됩니다.
+
+### `--dry-run`
+
+```sh
+python -m briefing.writers --in data/briefing/2026-12-07.json --dry-run
+```
+
+Notion 요청 본문만 만들어 표준출력에 JSON으로 출력하고 종료합니다. 네트워크 호출, `data/pending/`
+백필, `data/synced.txt` 갱신은 하지 않으므로 토큰 없이 페이지 구성을 확인할 때 쓸 수 있습니다.
+
+### WeKnora 백필 (`data/pending`)
+
+- 실행할 때마다 해당 날짜 브리핑이 아직 동기화되지 않았으면 `data/pending/<YYYY-MM-DD>.json`에
+  원자적으로 저장합니다. WeKnora `/health`가 5초 안에 응답하면 바로 처리하고 파일을 지웁니다.
+- 헬스체크가 실패하면 아직 동기화되지 않은 날짜의 적재를 건너뛰고 pending 파일을 남깁니다.
+  다음 실행에서 헬스체크가 통과하면 날짜 오름차순으로 하나씩 적재합니다.
+- 적재에 성공한 날짜는 `data/synced.txt`에 한 줄씩 추가되고 pending 파일은 삭제됩니다. 실패한 날짜는
+  경고만 남기고 pending에 보존되어 다음 실행에서 다시 시도합니다.
+- `data/synced.txt`는 같은 날짜를 두 번 적재하지 않기 위한 원장입니다. 항목 단위 중복은 knowledge
+  제목에 넣은 `[<date>/<id>]` 식별자로 검색해 거릅니다.
+- WeKnora가 3일 연속 내려가 있으면 결과 JSON의 `alert`에 `WeKnora 다운, 데이터 N일치 pending`이
+  들어갑니다. Slack 전송은 아직 연결되어 있지 않습니다.
+
+### Notion 페이지
+
+- 제목은 `<YYYY-MM-DD> AI/Tech 브리핑`이고, 부모 페이지에 같은 제목의 하위 페이지가 이미 있으면
+  `(재생성)`을 붙여 새 페이지를 만듭니다.
+- `important`는 `하이라이트` 아래에 제목·원문 링크·요약·소스로, `regular`는 `기타 소식` 아래에
+  목록으로 들어갑니다. 블록은 100개씩 나눠 전송합니다.
+- Notion 게시가 실패하면 예외로 종료됩니다. 이때 WeKnora 적재는 이미 끝났을 수 있으므로 재실행하면
+  WeKnora는 중복을 거르고 Notion 페이지만 다시 만듭니다.
+
+세부 동작, 상태 파일, 실패 처리와 제약은 [docs/writers.md](docs/writers.md)를 참고하세요.
