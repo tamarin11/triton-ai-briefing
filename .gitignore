@@ -2,3 +2,6 @@
 /weknora/.env.tmp.*
 /weknora/data/
 /.agents-work/
+__pycache__/
+.pytest_cache/
+data/raw/*.json
