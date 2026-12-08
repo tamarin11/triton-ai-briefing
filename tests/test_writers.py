@@ -19,12 +19,14 @@ def test_notion_payload():
     payload = notion_writer.build_payload(brief(), "parent")
     assert payload["properties"]["title"]["title"][0]["text"]["content"] == "2026-12-01 AI/Tech 브리핑"
     blocks = payload["children"]
-    assert [b["type"] for b in blocks] == ["heading_2", "heading_3", "paragraph", "paragraph",
-                                          "paragraph", "heading_2", "bulleted_list_item"]
-    original = blocks[2]["paragraph"]["rich_text"][0]["text"]
-    assert original == {"content": "RAG toolkit", "link": {"url": brief()["important"][0]["url"]}}
+    assert [b["type"] for b in blocks] == [
+        "callout", "divider", "heading_2", "heading_3", "paragraph", "callout", "paragraph",
+        "divider", "heading_2", "heading_3", "bulleted_list_item"]
+    link = blocks[6]["paragraph"]["rich_text"][0]
+    assert link["annotations"]["bold"]
+    assert link["text"]["link"]["url"] == brief()["important"][0]["url"]
     assert blocks[4]["paragraph"]["rich_text"][0]["annotations"]["code"]
-    assert blocks[-1]["bulleted_list_item"]["rich_text"][1]["text"]["link"] == original["link"]
+    assert blocks[-1]["bulleted_list_item"]["rich_text"][1]["text"]["link"] == link["text"]["link"]
 
 
 def test_notion_regeneration_and_pagination(monkeypatch):
@@ -40,7 +42,7 @@ def test_notion_regeneration_and_pagination(monkeypatch):
     kwargs = api.pages.create.call_args.kwargs
     assert kwargs["properties"]["title"]["title"][0]["text"]["content"].endswith(" (재생성)")
     assert len(kwargs["children"]) == 100
-    assert len(api.blocks.children.append.call_args.kwargs["children"]) == 16
+    assert len(api.blocks.children.append.call_args.kwargs["children"]) == 20
 
 
 def test_queue_backfill_and_dedup(tmp_path, monkeypatch):
@@ -78,7 +80,7 @@ def test_dry_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("briefing.writers.__main__.archive", lambda *args: pytest.fail("archive called"))
     monkeypatch.setattr("briefing.writers.__main__.publish", lambda *args: pytest.fail("publish called"))
     main(["--in", str(path), "--dry-run"])
-    assert len(json.loads(capsys.readouterr().out)["children"]) == 7
+    assert len(json.loads(capsys.readouterr().out)["children"]) == 11
 
 
 # --- Notion payload: empty sections and mixed boundaries ------------------
@@ -88,10 +90,9 @@ def test_notion_payload_without_important_items():
     data["important"] = []
     payload = notion_writer.build_payload(data, "parent")
     blocks = payload["children"]
-    assert [b["type"] for b in blocks] == ["heading_2", "heading_2", "bulleted_list_item"]
-    assert blocks[0]["heading_2"]["rich_text"][0]["text"]["content"] == "하이라이트"
-    assert blocks[1]["heading_2"]["rich_text"][0]["text"]["content"] == "기타 소식"
-    assert blocks[2]["bulleted_list_item"]["rich_text"][0]["text"]["content"] == "검색 도구 — "
+    assert [b["type"] for b in blocks] == [
+        "callout", "divider", "heading_2", "heading_2", "heading_3", "bulleted_list_item"]
+    assert blocks[-1]["bulleted_list_item"]["rich_text"][0]["text"]["content"] == "검색 도구 — "
 
 
 def test_notion_payload_without_regular_items():
@@ -99,9 +100,8 @@ def test_notion_payload_without_regular_items():
     data["regular"] = []
     payload = notion_writer.build_payload(data, "parent")
     blocks = payload["children"]
-    assert [b["type"] for b in blocks] == ["heading_2", "heading_3", "paragraph",
-                                           "paragraph", "paragraph", "heading_2"]
-    assert blocks[-1]["heading_2"]["rich_text"][0]["text"]["content"] == "기타 소식"
+    assert blocks[-1]["heading_2"]["rich_text"][0]["text"]["content"] == "📰 기타 소식 (카테고리별)"
+    assert len(blocks) == 9
 
 
 def test_notion_payload_with_no_items_at_all():
@@ -109,7 +109,7 @@ def test_notion_payload_with_no_items_at_all():
     data["important"] = []
     data["regular"] = []
     payload = notion_writer.build_payload(data, "parent")
-    assert [b["type"] for b in payload["children"]] == ["heading_2", "heading_2"]
+    assert [b["type"] for b in payload["children"]] == ["callout", "divider", "heading_2", "heading_2"]
 
 
 def publish_api(monkeypatch, results):
@@ -122,9 +122,8 @@ def publish_api(monkeypatch, results):
     return api
 
 
-@pytest.mark.parametrize(("regular_count", "appended"), [(94, 0), (95, 1)])
+@pytest.mark.parametrize(("regular_count", "appended"), [(90, 0), (91, 1)])
 def test_notion_publish_splits_exactly_at_100(regular_count, appended, monkeypatch):
-    # children = 2 headings + 4 blocks per important item + 1 block per regular item.
     api = publish_api(monkeypatch, [])
     data = brief()
     data["regular"] = [dict(data["regular"][0], id=str(i)) for i in range(regular_count)]

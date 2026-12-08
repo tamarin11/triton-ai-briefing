@@ -199,6 +199,7 @@ def test_main_writes_fallback_fields_when_openai_fails(monkeypatch, tmp_path, ca
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.setattr(openai_client, "OpenAI", lambda **kwargs: FakeClient(broken))
 
+    monkeypatch.setattr("briefing.summarizer.__main__.fetch_body", lambda url: "")
     raw = {
         "date": "2026-12-07",
         "items": [dict(id="a", title="RSS 제목", url="https://example.org/a",
@@ -218,3 +219,26 @@ def test_main_writes_fallback_fields_when_openai_fails(monkeypatch, tmp_path, ca
     assert entry["summary_ko"] == "원문 요약"
     assert output["stats"]["important"] == 1
     assert "fallbacks=1" in capsys.readouterr().out
+
+
+def test_body_translation_caches_separately_and_counts_usage(monkeypatch, tmp_path):
+    response = chat_response(content="한글 본문", tokens=21)
+    response.choices[0].finish_reason = "stop"
+    translator, fake = make_translator(monkeypatch, tmp_path, lambda **kwargs: response)
+    assert translator.translate_body("article", item_id="id") == "한글 본문"
+    assert translator.translate_body("", item_id="id") == "한글 본문"
+    assert translator.body_tokens == translator.tokens == 21
+    assert len(fake.requests) == 1
+    assert fake.requests[0]["max_tokens"] == 2000
+    assert fake.requests[0]["temperature"] == 0.3
+    assert count_rows(translator) == 0
+
+
+def test_truncated_body_can_be_retried(monkeypatch, tmp_path):
+    response = chat_response(content="일부 번역")
+    response.choices[0].finish_reason = "length"
+    translator, fake = make_translator(monkeypatch, tmp_path, lambda **kwargs: response)
+    assert translator.translate_body("article", item_id="id") == ""
+    response.choices[0].finish_reason = "stop"
+    assert translator.translate_body("article", item_id="id") == "일부 번역"
+    assert len(fake.requests) == 2
