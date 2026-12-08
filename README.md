@@ -288,7 +288,7 @@ SLACK_WEBHOOK_URL=<your-slack-webhook-url>
 | `WEKNORA_URL` | 선택 | WeKnora API 주소. 기본값은 `http://localhost:8080`입니다. 로컬 Compose는 `app`의 8080을 호스트에 게시하지 않고 UI 18080만 열므로 `http://127.0.0.1:18080`을 지정합니다. |
 | `WEKNORA_API_KEY` | `important`가 있을 때 필수 | knowledge API 호출에 `X-API-Key` 헤더로 보냅니다. |
 | `WEKNORA_KNOWLEDGE_BASE_ID` | `important`가 있을 때 필수 | 브리핑을 적재할 knowledge base ID입니다. |
-| `SLACK_WEBHOOK_URL` | 예약 | 알림 채널용으로 예약된 값입니다. 현재 Writers 코드는 이 값을 읽지 않으며, 경고는 실행 결과 JSON의 `alert` 문자열로만 남습니다. |
+| `SLACK_WEBHOOK_URL` | Slack 전송 시 필수 | 브리핑과 로컬 백필 지연 알림을 받을 채널의 Incoming Webhook URL입니다. |
 
 이미 셸에 설정된 환경변수는 `.env` 값보다 우선합니다. Notion 키가 없으면 실행이 `KeyError`로
 실패하고, WeKnora 키가 없으면 해당 날짜를 `data/pending/`에 남긴 뒤 경고만 출력하고 Notion 게시는
@@ -326,7 +326,7 @@ Notion 요청 본문만 만들어 표준출력에 JSON으로 출력하고 종료
 - `data/synced.txt`는 같은 날짜를 두 번 적재하지 않기 위한 원장입니다. 항목 단위 중복은 knowledge
   제목에 넣은 `[<date>/<id>]` 식별자로 검색해 거릅니다.
 - WeKnora가 3일 연속 내려가 있으면 결과 JSON의 `alert`에 `WeKnora 다운, 데이터 N일치 pending`이
-  들어갑니다. Slack 전송은 아직 연결되어 있지 않습니다.
+  들어갑니다. 로컬 백필 후에도 3일치 이상 남으면 동기화 스크립트가 Slack 경고를 보냅니다.
 
 ### Notion 페이지
 
@@ -338,3 +338,48 @@ Notion 요청 본문만 만들어 표준출력에 JSON으로 출력하고 종료
   WeKnora는 중복을 거르고 Notion 페이지만 다시 만듭니다.
 
 세부 동작, 상태 파일, 실패 처리와 제약은 [docs/writers.md](docs/writers.md)를 참고하세요.
+
+## 매일 07:00 KST 브리핑
+
+기본 브랜치의 `.github/workflows/daily.yml`이 UTC 22:00에 전날 KST 날짜의 수집·요약·Notion 게시·Slack 알림을 실행합니다. Slack에는 하이라이트 제목, 기타 소식 건수와 해당 날짜의 Notion 페이지 링크가 표시됩니다. 러너는 raw, briefing, WeKnora 백필용 pending JSON을 `daily-YYYY-MM-DD-시도번호` artifact로 보관합니다. 실행 상세 화면의 **Artifacts**에서 내려받을 수 있습니다.
+
+### GitHub Secrets 등록과 수동 실행
+
+저장소의 **Settings → Secrets and variables → Actions → New repository secret**에서 다음 네 값을 개별 등록하세요.
+
+| 이름 | 값 |
+|---|---|
+| `OPENAI_API_KEY` | `<OpenAI API 키>` |
+| `NOTION_TOKEN` | `<부모 페이지에 연결한 integration의 토큰>` |
+| `NOTION_PARENT_PAGE_ID` | `<부모 페이지 ID>` |
+| `SLACK_WEBHOOK_URL` | `<알림 채널의 Incoming Webhook URL>` |
+
+**Actions → Daily AI/Tech Briefing → Run workflow**에서 날짜를 비워 두면 어제를 처리합니다. 특정 날짜를 재실행하려면 `YYYY-MM-DD`를 입력하세요. 재실행하면 Notion 페이지와 Slack 메시지가 다시 생성됩니다. GitHub CLI에서도 실행할 수 있습니다.
+
+```sh
+gh workflow run daily.yml -f date=2026-12-07
+```
+
+로컬에서 Slack 메시지를 먼저 확인하려면 생성된 브리핑과 Notion 페이지 URL로 아래 명령을 실행하세요. 실제 전송하려면 저장소 루트의 `.env`에 `SLACK_WEBHOOK_URL`을 설정하고 `--dry-run`을 제거하세요.
+
+```sh
+python -m briefing.notifier --briefing data/briefing/2026-12-07.json \
+  --notion-url 'https://www.notion.so/<page-id>' --dry-run
+```
+
+### Mac crontab에 등록하는 법
+
+Mac에 저장소를 체크아웃하고 루트에 `.venv`를 만든 뒤 `.venv/bin/pip install -r requirements.txt`를 실행하세요. 위 Writers 섹션의 WeKnora 환경변수와 Slack webhook을 설정하고, GitHub CLI에서 `gh auth login`으로 Actions artifact 읽기 권한이 있는 계정에 로그인하세요. `GH_REPO`를 지정하면 아직 처리하지 않은 날짜의 artifact를 받아 WeKnora에 적재합니다. 생략하면 로컬 `data/pending/`만 처리합니다.
+
+```sh
+GH_REPO=OWNER/REPO ./scripts/local-sync.sh
+```
+
+`crontab -e`에서 다음 항목을 추가하세요. 경로와 저장소 이름을 실제 값으로 교체하고 Mac 시간대를 서울로 설정하면 매일 09:00 KST에 실행됩니다.
+
+```cron
+PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
+0 9 * * * cd /path/to/triton && GH_REPO=OWNER/REPO ./scripts/local-sync.sh >> local-sync.log 2>&1
+```
+
+백필 후에도 3일치 이상 남으면 Slack 경고를 보냅니다. 실패한 날짜는 다음 실행에서 재시도하므로 `data/pending/`과 `data/synced.txt`를 보존하세요. Mac이 장기간 꺼져 있으면 다운로드 전에 Actions artifact 보존 기간이 만료될 수 있습니다.
