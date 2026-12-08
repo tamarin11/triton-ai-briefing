@@ -77,6 +77,135 @@ RSS 피드 키는 `anthropic_blog`, `openai_blog`, `deepmind_blog`, `google_rese
 - **Hacker News는 100점 이상만**: 검색 인덱스 기준이라 100점 미만 스토리는 수집되지 않습니다.
 - **재실행 시 결과가 달라질 수 있음**: `collected_at`은 실행 시각이고, 같은 날짜 파일을 덮어씁니다. GitHub Trending과 HN 상위 목록은 실행 시점 상태를 반영합니다.
 
+## Summarizer
+
+Collector가 만든 `<YYYY-MM-DD>.json`을 읽어 중복 기사를 묶고 점수순으로 정렬한 뒤,
+상위 기사의 제목과 요약을 한국어로 만들어 `<out>/<YYYY-MM-DD>.json`으로 저장합니다.
+번역에는 OpenAI `gpt-4o-mini`를 사용하며, 결과는 `<out>/.translations.sqlite3`에 캐시됩니다.
+
+### 설치와 API 키
+
+Collector와 같은 의존성을 사용합니다.
+
+```sh
+pip install -r requirements.txt
+```
+
+`OPENAI_API_KEY`가 필요합니다. 저장소 루트에 `.env` 파일을 만들고 아래처럼 설정하세요.
+실제 키 값을 README, 코드, 로그, 커밋에 넣지 마세요. 루트 `.env`는 `.gitignore`에 포함되어 있습니다.
+
+```sh
+# .env (저장소 루트)
+OPENAI_API_KEY=<your-openai-api-key>
+```
+
+셸에서 `export OPENAI_API_KEY=...`로 지정해도 됩니다. 키가 없으면 실행이 즉시 실패합니다.
+
+### 실행
+
+```sh
+python -m briefing.summarizer --in data/raw/2026-12-07.json --out data/briefing/
+```
+
+- `--in`: Collector 출력 JSON 경로 (필수)
+- `--out`: 출력 디렉터리. 생략하면 `data/briefing`이고 없으면 생성됩니다.
+- `--limit`: 입력 `items`의 앞에서부터 N건만 처리합니다. 생략하면 전체를 처리합니다.
+
+설정은 저장소 루트의 `config.yaml`에서 항상 읽습니다. 출력 파일 이름은 입력의 `date` 필드에서
+가져오며, 같은 날짜 파일이 있으면 원자적으로 덮어씁니다.
+
+### 랭킹 공식
+
+```text
+base = {
+  hackernews:      metrics.score / 10,
+  github_trending: metrics.stars / 100,
+  arxiv:           5,
+  rss:             10,
+  geeknews:        5,
+}
+score = base × max(매칭된 keyword_weights 값, 1.0)
+```
+
+제목·`raw_summary`·`tags`에서 키워드를 찾아(대소문자·구두점 무시, 복수형 `s` 허용) 매칭된
+가중치 중 **가장 큰 값 하나만** 곱합니다. 매칭이 없으면 `1.0`입니다.
+
+점수 내림차순으로 정렬한 뒤, 정규화한 제목의 유사도가 **0.8보다 큰** 항목을 하나의 클러스터로
+묶습니다(중간 항목을 거친 연결 포함). 클러스터의 대표는 점수가 가장 높은 항목이고, 나머지는
+`duplicates`로 기록됩니다.
+
+### 설정 (`config.yaml`)
+
+```yaml
+TOP_N: 5
+keyword_weights:
+  agent: 2.0
+  MoE: 2.0
+  RAG: 2.0
+  Claude: 2.0
+  GPT: 2.0
+```
+
+| 항목 | 설명 |
+|---|---|
+| `TOP_N` | 상위 몇 개 클러스터를 `important`로 볼지. 기본값 5. 이 항목만 요약을 생성 |
+| `keyword_weights` | 키워드별 점수 배수. 여러 개가 매칭되면 가장 큰 값만 적용. 생략하면 실행 실패 |
+
+`TOP_N`은 점수 기준이 아니라 정렬된 클러스터의 순번 기준입니다. `TOP_N`과 `--limit`으로
+OpenAI 호출 수를 조절할 수 있습니다.
+
+### 출력 스키마
+
+```json
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-08T06:27:23Z",
+  "important": [
+    {
+      "id": "86f81607d4214ce3d5546d4f9b4f77cfac943364",
+      "title": "Materia-UI: A Final Fantasy VII UI component library",
+      "url": "https://www.materia-ui.com/",
+      "source": "hackernews",
+      "score": 72.2,
+      "title_ko": "메테리아-UI: 파이널 판타지 VII UI 컴포넌트 라이브러리",
+      "summary_ko": "메테리아-UI는 ... (3~4문장 요약)",
+      "duplicates": []
+    }
+  ],
+  "regular": [
+    {
+      "id": "327db8a23b2574673ecd3dc7f8c31231ee833f43",
+      "title": "I Found an RCE on www.google.com",
+      "url": "https://simonkoeck.com/writeups/google-formbox-django-template-rce",
+      "source": "hackernews",
+      "score": 11.8,
+      "title_ko": "www.google.com에서 RCE를 발견했습니다"
+    }
+  ],
+  "stats": {
+    "total_items": 6,
+    "important": 5,
+    "regular": 1,
+    "clusters": 6
+  }
+}
+```
+
+- `important`: 상위 `TOP_N` 클러스터의 대표 항목. `title_ko`와 `summary_ko`를 가집니다.
+- `regular`: 나머지 클러스터의 대표 항목. `title_ko`만 가집니다.
+- `duplicates`: 같은 클러스터의 나머지 항목(`id`, `source`, `url`). `important`에는 항상 있고,
+  `regular`에는 중복이 있을 때만 있습니다.
+- `stats`: `total_items`(처리한 입력 수), `important`/`regular`(배열 길이),
+  `clusters`(클러스터 수, `important + regular`와 같음).
+- `score`: 소스별 기본 점수에 키워드 가중치를 곱한 값입니다.
+
+표준출력에는 출력 경로와 함께 `calls`, `tokens`, `fallbacks`, `elapsed`가 한 줄로 출력됩니다.
+개별 번역이 실패하면 `title_ko`는 원문 제목, `summary_ko`는 `raw_summary`로 대체되고 `fallbacks`가
+증가합니다. 캐시는 항목 `id` 기준이며, 같은 `--out`으로 다시 실행하면 이미 제목(과 필요한 요약)이
+캐시에 있는 항목은 호출하지 않습니다. 번역을 새로 받으려면 `<out>/.translations.sqlite3`를 지웁니다.
+
+옵션·캐시·실패 처리·제약의 전체 내용은 [docs/summarizer.md](docs/summarizer.md)를 참고하세요.
+
 ## WeKnora 로컬 실행
 
 Mac에서 Docker Desktop을 실행한 뒤 저장소 루트에서 다음 명령을 실행합니다. 첫 실행은 WeKnora v0.9.1 이미지를 내려받고 서명·암호화 키를 `weknora/.env`에 생성합니다.
