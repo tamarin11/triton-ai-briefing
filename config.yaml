@@ -5,3 +5,37 @@ keyword_weights:
   RAG: 2.0
   Claude: 2.0
   GPT: 2.0
+
+categories:
+  llm:
+    emoji: "🤖"
+    label: "LLM/파운데이션 모델"
+    keywords: [LLM, GPT, Claude, Gemini, llama, foundation model, MoE, transformer]
+  agent:
+    emoji: "🛠️"
+    label: "에이전트/툴"
+    keywords: [agent, tool use, mcp, RAG, assistant]
+  research:
+    emoji: "🧠"
+    label: "연구/논문"
+    keywords: [paper, arxiv, study, benchmark, evaluation]
+  oss:
+    emoji: "🔓"
+    label: "오픈소스/릴리스"
+    keywords: [open source, github, release, v1, v2, v3]
+  industry:
+    emoji: "🏢"
+    label: "산업/기업"
+    keywords: [Google, Meta, Microsoft, Apple, OpenAI, Anthropic, startup, funding]
+  security:
+    emoji: "🔒"
+    label: "보안/인프라"
+    keywords: [security, vulnerability, RCE, exploit, auth, privacy]
+  devtool:
+    emoji: "💻"
+    label: "개발자 도구"
+    keywords: [IDE, VSCode, editor, debugger, CLI, framework, library]
+  other:
+    emoji: "🎨"
+    label: "기타"
+    keywords: []

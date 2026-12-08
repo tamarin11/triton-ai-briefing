@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 
 import requests
 
+from briefing.summarizer.categorizer import category_config
+
 
 def backlog_message(pending):
     days = 0
@@ -19,21 +21,47 @@ def backlog_message(pending):
         return f":warning: WeKnora 동기화 대기 {days}일치 — 로컬 백필 상태를 확인하세요."
 
 
+def summary_first_line(summary):
+    first, dot, _ = summary.strip().partition(".")
+    return (first + dot)[:200]
+
+
+def context(text):
+    return {"type": "context", "elements": [{"type": "mrkdwn", "text": text}]}
+
+
 def payload(briefing, url, pending, prefix=""):
     if (urlsplit(url).scheme != "https" or not urlsplit(url).hostname
             or any(c.isspace() or c in "<>|" for c in url)):
         raise ValueError("Notion HTTPS 페이지 URL을 확인하세요.")
     url = escape(url, quote=False)
     day = date.fromisoformat(briefing["date"])
-    lines = [f"{prefix}:robot_face: *{day} AI/Tech 브리핑*", "", "*하이라이트*"]
-    for index, item in enumerate(briefing["important"], 1):
-        title = escape(" ".join(item["title_ko"].split()), quote=False)
-        lines.append(f"{index}. {title} — <{url}|자세히>")
-    lines.extend(["", f"*기타 소식 {len(briefing['regular'])}건* — <{url}|전체 보기>"])
+    important = briefing["important"]
+    regular = len(briefing["regular"])
+    heading = f"{prefix}🤖 {day} AI/Tech 브리핑"
+    blocks = [
+        {"type": "header", "text": {"type": "plain_text", "text": heading}},
+        context(f"⭐ {len(important)}건 · 📰 {regular}건 · <{url}|Notion에서 보기>"),
+        {"type": "divider"},
+    ]
+    categories = category_config()
+    for index, item in enumerate(important[:5], 1):
+        title = escape(" ".join(item["title_ko"].split())[:450], quote=False)
+        emoji = categories.get(item.get("category"), categories["other"])["emoji"]
+        summary = escape(summary_first_line(item.get("summary_ko", "")), quote=False)
+        article = item["url"]
+        valid = (urlsplit(article).scheme in ("http", "https") and urlsplit(article).hostname
+                 and not any(c.isspace() or c in "<>|" for c in article))
+        link = escape(article, quote=False) if valid else url
+        source = escape(item["source"], quote=False)
+        text = (f"*{index}. {emoji} {title}*\n{summary}\n"
+                f"<{link}|원문> · `{source}` · {item.get('score', 0):.1f}점")
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text}})
+    blocks.extend([{"type": "divider"}, context(f"📋 기타 {regular}건 → <{url}|전체 보기>")])
     warning = backlog_message(pending)
     if warning:
-        lines.extend(["", warning])
-    return {"text": "\n".join(lines), "unfurl_links": False, "unfurl_media": False}
+        blocks.append(context(warning))
+    return {"text": heading, "blocks": blocks, "unfurl_links": False, "unfurl_media": False}
 
 
 def send(message):
