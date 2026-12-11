@@ -10,7 +10,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   TZ: Asia/Seoul
@@ -47,6 +47,16 @@ jobs:
           NOTION_PARENT_PAGE_ID: ${{ secrets.NOTION_PARENT_PAGE_ID }}
           WEKNORA_URL: http://127.0.0.1:1
         run: python -m briefing.writers --in "data/briefing/$DAY.json" > "$RUNNER_TEMP/writer.json"
+      - name: Build HTML digest for GitHub Pages
+        run: |
+          # Fetch existing site history from gh-pages into _site so we accumulate.
+          git fetch origin gh-pages:gh-pages 2>/dev/null || true
+          if git rev-parse --verify gh-pages >/dev/null 2>&1; then
+            git worktree add --force _site gh-pages
+          else
+            mkdir _site
+          fi
+          python -m briefing.publishers --in "data/briefing/$DAY.json" --site-dir _site
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && env.DAY != '' }}
         with:
@@ -55,9 +65,24 @@ jobs:
             data/raw/*.json
             data/briefing/*.json
             data/pending/*.json
+      - name: Publish to gh-pages branch
+        run: |
+          cd _site
+          # Ensure CNAME / .nojekyll do not disappear if they exist.
+          [ -f .nojekyll ] || touch .nojekyll
+          git -c user.name="briefing-bot" -c user.email="bot@local" add -A
+          if git -c user.name="briefing-bot" -c user.email="bot@local" diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git -c user.name="briefing-bot" -c user.email="bot@local" commit -m "Publish ${DAY} digest"
+            git push origin HEAD:gh-pages
+          fi
       - name: Notify Slack
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          PAGES_BASE: https://tamarin11.github.io/triton-ai-briefing
         run: |
           page=$(jq -er '.notion_page_id | strings | select(length > 0)' "$RUNNER_TEMP/writer.json")
-          python -m briefing.notifier --briefing "data/briefing/$DAY.json" --notion-url "https://www.notion.so/${page//-/}"
+          python -m briefing.notifier --briefing "data/briefing/$DAY.json" \
+            --notion-url "https://www.notion.so/${page//-/}" \
+            --digest-url "${PAGES_BASE}/digests/${DAY}.html"

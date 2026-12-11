@@ -30,18 +30,25 @@ def context(text):
     return {"type": "context", "elements": [{"type": "mrkdwn", "text": text}]}
 
 
-def payload(briefing, url, pending, prefix=""):
+def payload(briefing, url, pending, prefix="", digest_url=None):
     if (urlsplit(url).scheme != "https" or not urlsplit(url).hostname
             or any(c.isspace() or c in "<>|" for c in url)):
         raise ValueError("Notion HTTPS 페이지 URL을 확인하세요.")
     url = escape(url, quote=False)
+    digest_link = None
+    if digest_url and urlsplit(digest_url).scheme == "https" and urlsplit(digest_url).hostname \
+            and not any(c.isspace() or c in "<>|" for c in digest_url):
+        digest_link = escape(digest_url, quote=False)
     day = date.fromisoformat(briefing["date"])
     important = briefing["important"]
     regular = len(briefing["regular"])
     heading = f"{prefix}🤖 {day} AI/Tech 브리핑"
+    header_links = f"<{url}|Notion에서 보기>"
+    if digest_link:
+        header_links = f"<{digest_link}|웹에서 보기> · " + header_links
     blocks = [
         {"type": "header", "text": {"type": "plain_text", "text": heading}},
-        context(f"⭐ {len(important)}건 · 📰 {regular}건 · <{url}|Notion에서 보기>"),
+        context(f"⭐ {len(important)}건 · 📰 {regular}건 · " + header_links),
         {"type": "divider"},
     ]
     categories = category_config()
@@ -57,7 +64,11 @@ def payload(briefing, url, pending, prefix=""):
         text = (f"*{index}. {emoji} {title}*\n{summary}\n"
                 f"<{link}|원문> · `{source}` · {item.get('score', 0):.1f}점")
         blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": text}})
-    blocks.extend([{"type": "divider"}, context(f"📋 기타 {regular}건 → <{url}|전체 보기>")])
+    footer = f"📋 기타 {regular}건"
+    if digest_link:
+        footer += f" · <{digest_link}|웹 다이제스트>"
+    footer += f" · <{url}|Notion>"
+    blocks.extend([{"type": "divider"}, context(footer)])
     warning = backlog_message(pending)
     if warning:
         blocks.append(context(warning))
