@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-25 AI/Tech 브리핑</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="container">
+<header class="hero">
+  <p class="brand">AI/Tech Daily Briefing</p>
+  <h1>2026-12-25</h1>
+  <div class="stats">
+    <span class="chip">⭐ 하이라이트 5</span>
+    <span class="chip">📰 기타 122</span>
+    <span class="chip">🎨 기타 31</span><span class="chip">🧠 연구/논문 30</span><span class="chip">🤖 LLM/파운데이션 모델 23</span><span class="chip">🛠️ 에이전트/툴 20</span><span class="chip">🔓 오픈소스/릴리스 10</span><span class="chip">🏢 산업/기업 8</span><span class="chip">💻 개발자 도구 3</span><span class="chip">🔒 보안/인프라 2</span>
+  </div>
+  <nav class="jump">
+    <a href="#highlights">⭐ 하이라이트</a> <a href="#cat-other">🎨 기타</a> <a href="#cat-research">🧠 연구/논문</a> <a href="#cat-llm">🤖 LLM/파운데이션 모델</a> <a href="#cat-agent">🛠️ 에이전트/툴</a> <a href="#cat-oss">🔓 오픈소스/릴리스</a> <a href="#cat-industry">🏢 산업/기업</a> <a href="#cat-devtool">💻 개발자 도구</a> <a href="#cat-security">🔒 보안/인프라</a>
+  </nav>
+</header>
+
+<section id="highlights">
+  <h2>⭐ 하이라이트 <span class="count">상위 5건</span></h2>
+  <article class="highlight" id="highlight-1">
+  <h3><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">1. 인간 중심적 기술</a></h3>
+  <div class="meta">
+    <span class="tag">🛠️ 에이전트/툴</span>
+    <span>github_trending</span>
+    <span>· 4239.0점</span>
+  </div>
+  <p class="summary">이 저장소는 Anthropic의 Claude를 위한 에이전트 기술의 구현을 포함하고 있으며, 다양한 전문 작업을 수행하기 위한 기술이 제공됩니다. 기술은 Claude가 특정 작업을 반복 가능하게 수행할 수 있도록 돕는 지침, 스크립트 및 리소스의 모음입니다. 기술의 예시는 창의적 응용에서부터 기업 워크플로까지 다양하며, 각 기술은 독립적인 폴더를 갖고 SKILL.md 파일에 지침과 메타데이터를 포함하고 있습니다. 이 기술은 오픈 소스이며, 사용자는 기본적인 지침에 따라 사용자 정의 기술을 생성하고 업로드할 수 있습니다. 사용자는 설치 후 Claude에게 기술을 활용하라는 요청을 할 수 있으며, 다양한 소프트웨어 작업에서 Claude의 능력을 향상시키는 도구로 사용될 수 있습니다.</p>
+  <div class="links">
+    <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">원문 보기 →</a>
+    <span style="color: var(--muted); font-size: 13px;">원제: anthropics/skills</span>
+  </div>
+  <details class="body">
+    <summary>한글 전문 보기</summary>
+    <div class="content">참고: 이 저장소는 Claude를 위한 Anthropic의 기술 구현을 포함하고 있습니다. 에이전트 기술 표준에 대한 정보는 agentskills.io를 참조하세요.
+
+기술(Skills)은 Claude가 전문 작업의 성능을 향상시키기 위해 동적으로 로드하는 지침, 스크립트 및 리소스의 폴더입니다. 기술은 Claude가 특정 작업을 반복 가능한 방식으로 수행하는 방법을 가르칩니다. 이는 회사의 브랜드 가이드라인에 맞춰 문서를 작성하거나, 조직의 특정 워크플로우를 사용하여 데이터를 분석하거나, 개인 작업을 자동화하는 것과 같은 작업을 포함합니다.
+
+자세한 내용은 다음을 확인하세요:
+
+이 저장소에는 Claude의 기술 시스템으로 가능한 것들을 보여주는 기술이 포함되어 있습니다. 이러한 기술은 창의적인 응용(예: 예술, 음악, 디자인)에서 기술적 작업(예: 웹 앱 테스트, MCP 서버 생성) 및 기업 워크플로(예: 커뮤니케이션, 브랜딩 등)에 이르기까지 다양합니다.
+
+각 기술은 SKILL.md 파일이 포함된 자체 폴더에 독립적으로 존재하며, 이 파일에는 Claude가 사용하는 지침과 메타데이터가 포함되어 있습니다. 이러한 기술을 살펴보며 자신의 기술에 대한 영감을 얻거나 다양한 패턴과 접근 방식을 이해할 수 있습니다.
+
+이 저장소의 많은 기술은 오픈 소스(Apache 2.0)입니다. 또한, Claude의 문서 기능을 지원하는 문서 생성 및 편집 기술이 skills/docx, skills/pdf, skills/pptx, skills/xlsx 하위 폴더에 포함되어 있습니다. 이들 또한 오픈 소스(Apache 2.0)이며, 생산 AI 애플리케이션에서 적극적으로 사용되는 더 복잡한 기술에 대한 참고 자료로 개발자와 공유하고자 했습니다.
+
+이 기술은 시연 및 교육 목적으로만 제공됩니다. 이러한 기능 중 일부는 Claude에서 사용할 수 있지만, Claude에서 받는 구현 및 동작은 이 기술에서 보여지는 것과 다를 수 있습니다. 이 기술은 패턴과 가능성을 설명하기 위한 것입니다. 중요한 작업에 의존하기 전에 항상 자신의 환경에서 기술을 철저히 테스트하세요.
+
+./skills: 창의적 및 디자인, 개발 및 기술, 기업 및 커뮤니케이션, 문서 기술에 대한 기술 예시
+
+./spec: 에이전트 기술 사양
+
+./template: 기술 템플릿
+
+Claude Code, Claude.ai 및 API에서 시도해 보세요.
+
+다음 명령어를 Claude Code에서 실행하여 이 저장소를 Claude Code 플러그인 마켓플레이스로 등록할 수 있습니다:
+
+/plugin marketplace add anthropics/skills
+
+그런 다음 특정 기술 세트를 설치하려면:
+
+플러그인 탐색 및 설치 선택
+
+anthropic-agent-skills 선택
+
+document-skills 또는 example-skills 선택
+
+지금 설치 선택
+
+또는 다음 명령어를 통해 직접 플러그인을 설치할 수 있습니다:
+
+/plugin install document-skills@anthropic-agent-skills
+/plugin install example-skills@anthropic-agent-skills
+
+플러그인을 설치한 후, 기술을 언급하기만 하면 사용할 수 있습니다. 예를 들어, 마켓플레이스에서 document-skills 플러그인을 설치한 경우, Claude Code에 다음과 같이 요청할 수 있습니다: &quot;PDF 기술을 사용하여 path/to/some-file.pdf의 양식 필드를 추출하세요.&quot;
+
+이 예시 기술은 모두 Claude.ai의 유료 플랜에서 이미 사용할 수 있습니다.
+
+이 저장소의 기술을 사용하거나 사용자 정의 기술을 업로드하려면 Claude에서 기술 사용에 대한 지침을 따르세요.
+
+Anthropic의 미리 구축된 기술을 사용하고, 사용자 정의 기술을 Claude API를 통해 업로드할 수 있습니다. 더 많은 정보는 기술 API 빠른 시작을 참조하세요.
+
+기술은 만들기 간단합니다 - SKILL.md 파일이 포함된 폴더만 있으면 됩니다. 이 저장소의 template-skill을 시작점으로 사용할 수 있습니다:
+
+---
+name: my-skill-name
+description: 이 기술이 수행하는 작업과 사용 시기를 명확히 설명하는 내용
+---
+
+# 내 기술 이름
+
+[이 기술이 활성화될 때 Claude가 따를 지침을 여기에 추가하세요.]
+
+## 예시
+- 예시 사용 1
+- 예시 사용 2
+
+## 가이드라인
+- 가이드라인 1
+- 가이드라인 2
+
+프론트 매터에는 두 개의 필드만 필요합니다:
+
+name - 기술의 고유 식별자(소문자, 공백은 하이픈으로 구분)
+
+description - 기술이 수행하는 작업과 사용 시기에 대한 완전한 설명
+
+아래의 마크다운 내용에는 Claude가 따를 지침, 예시 및 가이드라인이 포함되어 있습니다. 더 많은 세부정보는 사용자 정의 기술 생성 방법을 참조하세요.
+
+기술은 Claude가 특정 소프트웨어를 사용하는 데 더 능숙해지도록 가르치는 훌륭한 방법입니다. 파트너로부터 멋진 예시 기술을 보게 되면, 여기서 일부를 강조할 수도 있습니다.</div>
+  </details>
+</article>
+<article class="highlight" id="highlight-2">
+  <h3><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">2. stablyai/orca</a></h3>
+  <div class="meta">
+    <span class="tag">🤖 LLM/파운데이션 모델</span>
+    <span>github_trending</span>
+    <span>· 4225.6점</span>
+  </div>
+  <p class="summary">Orca는 사용자가 자신의 구독으로 여러 봇을 운영할 수 있게 해줍니다. 지원되는 봇에는 Claude Code, Grok, Agy, Codex 등이 포함됩니다. Orca는 데스크탑, 모바일 및 원격 런타임에서 사용할 수 있습니다. 이를 통해 사용자는 다양한 플랫폼에서 봇을 효율적으로 관리하고 사용할 수 있습니다.</p>
+  <div class="links">
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">원문 보기 →</a>
+    <span style="color: var(--muted); font-size: 13px;">원제: stablyai/orca</span>
+  </div>
+</article>
+<article class="highlight" id="highlight-3">
+  <h3><a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">3. 에어렌딜-워크스/pi</a></h3>
+  <div class="meta">
+    <span class="tag">🛠️ 에이전트/툴</span>
+    <span>github_trending</span>
+    <span>· 2589.2점</span>
+  </div>
+  <p class="summary">이 문서는 AI 에이전트 툴킷에 대해 다루고 있습니다. 이 툴킷은 통합 LLM API, 에이전트 루프, TUI(텍스트 사용자 인터페이스), 그리고 코딩 에이전트 CLI(명령어 행 인터페이스)로 구성되어 있습니다. 이를 통해 사용자들은 다양한 AI 에이전트를 쉽게 활용할 수 있는 환경을 제공합니다. 대화형 AI 개발 및 배포를 위한 효율적인 솔루션을 제시하며, 여러 기능들을 통합하여 작업의 일관성을 높이고 있습니다. 이 툴킷은 AI 개발자들에게 유용한 도구가 될 것입니다.</p>
+  <div class="links">
+    <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">원문 보기 →</a>
+    <span style="color: var(--muted); font-size: 13px;">원제: earendil-works/pi</span>
+  </div>
+</article>
+<article class="highlight" id="highlight-4">
+  <h3><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">4. pingdotgg/t3code</a></h3>
+  <div class="meta">
+    <span class="tag">🤖 LLM/파운데이션 모델</span>
+    <span>github_trending</span>
+    <span>· 2223.0점</span>
+  </div>
+  <p class="summary">T3 Code는 사용자가 기계에서 코딩 에이전트를 효과적으로 제어할 수 있도록 돕는 오픈 소스 플랫폼입니다. 이 플랫폼은 Claude Code, Codex 등을 포함한 여러 에이전트와 함께 작동하며, 다양한 기기에서 접근할 수 있는 쉬운 인터페이스를 제공합니다. 사용자는 데스크탑, 웹, 모바일에서 동일한 스레드를 공유하며, 원격으로 에이전트를 실행할 수 있는 기능을 갖추고 있습니다. T3 Code는 성능을 강조하며, 모든 변경 사항을 관리할 수 있는 Git 통합 기능도 갖추고 있습니다. MIT 라이센스 하에 오픈 소스이며, 사용자가 자유롭게 포크하거나 자신만의 브랜드로 빌드할 수 있는 여지를 제공합니다.</p>
+  <div class="links">
+    <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">원문 보기 →</a>
+    <span style="color: var(--muted); font-size: 13px;">원제: pingdotgg/t3code</span>
+  </div>
+  <details class="body">
+    <summary>한글 전문 보기</summary>
+    <div class="content">오픈 소스 코딩 에이전트 제어 플레인
+
+다운로드 ·
+  iOS ·
+  Android ·
+  웹 ·
+  문서 ·
+  Discord
+
+T3 Code는 여러분의 기계에서 코딩 에이전트를 실행하고 빠른 인터페이스를 제공합니다. 책상에서 스레드를 시작한 후, 휴대폰에서 다음 단계를 승인하세요.
+
+Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot 및 모든 ACP 에이전트와 함께 작동합니다. 컴퓨터에 에이전트가 설정되어 있다면, T3 Code가 이를 제어할 수 있습니다.
+
+구독 관리. T3 Code는 토큰을 재판매하지 않습니다. 이미 로그인한 에이전트를 구동합니다.
+
+모든 에이전트를 한 곳에서. 스레드 중간에 모델을 변경하세요. Claude가 Codex에 작업을 넘기게 하세요.
+
+데스크탑, 웹, 휴대폰. 하나의 서버에서 모든 클라이언트가 동일한 스레드를 표시합니다. iOS 및 Android용 앱이 있습니다.
+
+원격 준비 완료. 어떤 기계에서든 에이전트를 실행하세요. 로컬 네트워크, Tailscale 또는 T3 Connect를 통해 연결할 수 있습니다.
+
+Git 내장. 각 스레드는 자체 작업 트리에서 작업할 수 있습니다. 변경 사항을 검토한 후, 한 번의 클릭으로 커밋, 푸시 및 풀 리퀘스트를 열 수 있습니다.
+
+빠름. 성능이 여기서 중요한 요소입니다. 우리는 성능을 측정하며, 프레임 손실을 버그로 간주합니다.
+
+오픈. 소스 코드는 MIT 라이센스입니다. 마음에 들지 않는 점이 있다면, 자신의 브랜드로 포크하세요(상표 및 포크 참조).
+
+macOS, Windows 또는 Linux용 T3 Code를 다운로드하세요. 패키지 관리자를 사용할 수도 있습니다:
+
+플랫폼
+명령어
+
+macOS
+brew install --cask t3-code
+
+Windows
+winget install T3Tools.T3Code 또는 scoop install extras/t3code
+
+Arch Linux
+yay -S t3code-bin
+
+Nix
+nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code
+
+Debian, Ubuntu
+릴리스에서 .deb 파일 다운로드
+
+Extras 버킷을 추가하지 않았다면, Scoop으로 설치하기 전에 scoop bucket add extras를 실행하세요.
+
+이 명령어는 t3 명령어를 설치합니다. t3를 실행하여 서버를 시작하고 웹 앱을 엽니다.
+
+curl -fsSL https://t3.codes/install.sh | sh
+
+Windows에서는 PowerShell에서:
+
+irm https://t3.codes/install.ps1 | iex
+
+설치 없이 한 번 시도해 보려면, npx t3@latest를 실행하세요.
+
+앱 스토어 또는 Google Play에서 앱을 다운로드하세요. 그런 다음 원격 액세스를 따라 컴퓨터에 연결하세요.
+
+T3 Code는 설치되고 로그인된 하나의 에이전트가 필요합니다. 예를 들어, Claude Code를 설치하고 claude auth login을 실행하거나, Codex CLI를 설치하고 codex login을 실행하세요.
+
+제공자 설정에는 각 에이전트에 대한 단계가 포함되어 있습니다. T3 Code 설치는 야간 빌드, AppImage, WSL 및 NixOS를 포함합니다.
+
+&quot;잠깐, 당신이 나에게 무엇을 팔고 있나요?&quot;
+
+아무것도 아닙니다. 우리는 에이전트와 함께 최고의 개발 경험을 원해서 T3 Code를 만들었습니다. 우리는 Codex 데스크탑 앱, Conductor, Claude Desktop 및 Cursor Glass와 같은 기존 솔루션에서 영감을 받았지만, 그 어떤 것도 우리의 기준을 충족하지 못했습니다.
+
+우리는 성능이 뛰어나고 원격 준비가 완료되며 진정으로 오픈된 것을 원했습니다. 만약 우리가 잘못된 방향으로 나아간다면, 여러분이 소스 코드를 포크하고 원하는 도구를 자신만의 이름과 브랜드로 구축하는 데 필요한 모든 것을 갖추길 바랍니다.
+
+모든 문서에는 전체 목록이 있습니다.
+
+우리는 제한된 리뷰 용량을 가지고 있습니다. 작고 집중된 수정이 가장 많이 병합될 가능성이 높습니다. 기능은 먼저 승인된 논의가 필요합니다.
+
+이 저장소의 소스 코드는 MIT 라이센스에 따라 라이센스가 부여됩니다.
+
+MIT 라이센스는 소스 코드에만 적용됩니다. T3 Tools, Inc.의 상표, 브랜드 또는 트레이드 드레스를 포함하여 T3 Code 이름, 워드마크, 로고 및 애플리케이션 아이콘에 대한 권리를 부여하지 않습니다.
+
+T3 Code의 소스 코드를 포크, 재배포 또는 기반으로 구축하는 경우:
+
+자신의 브랜드를 사용하세요. 공용 포크, 재배포된 빌드, 웹사이트, 패키지 또는 앱 스토어 목록에서 T3 Code 이름, 워드마크, 로고 및 애플리케이션 아이콘을 교체하세요.
+
+프로젝트가 비공식적임을 명확히 하세요. T3 Code 이름, 워드마크, 로고 또는 브랜드를 사용하여 프로젝트가 비공식적이며 T3 Tools, Inc.와 관련이 없거나 승인되지 않았음을 명확히 하지 않으면 안 됩니다.
+
+우리의 이름, 워드마크, 로고 또는 브랜드를 공식적인 지위나 관련성을 암시하는 방식으로 사용하는 것은 상표 침해이며 불법입니다. T3 Code의 공식 버전이라고 주장하는 프로젝트는 법의 최대한의 범위 내에서 추적될 것입니다.
+
+전체 상표 및 브랜드 정책은 TRADEMARK.md를 참조하세요.</div>
+  </details>
+</article>
+<article class="highlight" id="highlight-5">
+  <h3><a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener">5. f/prompts.chat</a></h3>
+  <div class="meta">
+    <span class="tag">🔓 오픈소스/릴리스</span>
+    <span>github_trending</span>
+    <span>· 1812.2점</span>
+  </div>
+  <p class="summary">f/prompts.chat은 세계 최대의 오픈 소스 AI 프롬프트 라이브러리로, ChatGPT, Claude, Gemini 등 여러 AI 모델과 호환됩니다. 이전에는 &#x27;Awesome ChatGPT Prompts&#x27;라는 이름으로 알려져 있었으며, 사용자들이 커뮤니티에서 프롬프트를 공유하고 발견할 수 있는 공간을 제공합니다. 이 플랫폼은 사용자가 자신의 조직에 맞게 개인적으로 호스팅할 수 있도록 지원하며, 143,000개 이상의 GitHub 스타를 보유하고 있습니다. 또한, 인터랙티브 북을 통해 프롬프트 엔지니어링에 대한 학습 자료도 제공하며, 여러 언어로 번역되어 있습니다. 사용자는 프롬프트를 직접 추가하고 공유할 수 있으며, AI와의 상호작용을 통해 다양한 프로젝트를 진행할 수 있습니다.</p>
+  <div class="links">
+    <a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener">원문 보기 →</a>
+    <span style="color: var(--muted); font-size: 13px;">원제: f/prompts.chat</span>
+  </div>
+  <details class="body">
+    <summary>한글 전문 보기</summary>
+    <div class="content">세계 최대의 오픈 소스 AI 프롬프트 라이브러리
+
+ChatGPT, Claude, Gemini, Llama, Mistral 등과 호환됩니다.
+
+이전 명칭: Awesome ChatGPT Prompts
+
+🌐 프롬프트 탐색 • 
+📖 책 읽기 • 
+📄 GitHub에서 보기 • 
+🚀 자체 호스팅
+
+🏆 포브스에 소개됨 · 
+🎓 하버드, 콜롬비아에서 인용됨 · 
+📄 40개 이상의 학술 인용 · 
+❤️ Hugging Face에서 가장 좋아요를 많이 받은 데이터셋
+
+⭐ 143k+ GitHub 스타 · 
+🏅 GitHub 스태프 추천 · 
+🚀 첫 번째 프롬프트 라이브러리 (2022년 12월)
+
+AI 선구자들에게 사랑받는 프로젝트:
+
+Greg Brockman (OpenAI 공동 창립자) · 
+Wojciech Zaremba (OpenAI 공동 창립자) · 
+Clement Delangue (Hugging Face CEO) · 
+Thomas Dohmke (전 GitHub CEO)
+
+AI 채팅 모델을 위한 큐레이션된 프롬프트 모음입니다. 원래 ChatGPT를 위해 만들어졌지만, 현대의 모든 AI 어시스턴트와 잘 작동합니다.
+
+기여하고 싶으신가요? prompts.chat/prompts/new에서 프롬프트를 추가하세요 — 여기와 자동으로 동기화됩니다.
+
+prompts.chat은 항상 활성화된 AI 에이전트와 그들이 작업하는 팀도 호스팅합니다.
+
+봇 — 봇을 공유하고 발견하세요 (OpenClaw, Hermes Agent, Grok Bot 등). 각 봇 페이지에는 플랫폼별 설치 지침, 필요한 컴퓨터(클라우드, 사용자 컴퓨터 또는 둘 다), &quot;함께 하면 더 좋은&quot; 조합, 추천 수, 댓글 및 변경 요청이 포함되어 있습니다.
+
+봇 팀 — 서로 작업을 넘겨주는 봇 그룹으로, 인터랙티브 그래프로 표시됩니다. 팀에 투표하거나 팀의 모든 봇을 한 번에 설치할 수 있습니다. 추천 팀은 홈페이지에 표시되며, 팀은 상단 내비게이션에 있습니다.
+
+프로필 — 사용자 프로필에는 봇과 팀 탭이 있으며, 개수도 표시됩니다.
+
+모더레이션 — 봇과 팀은 공개 목록에서 숨기기 위해 비공식 목록으로 설정할 수 있습니다.
+
+팀은 JSON 형식으로도 제공됩니다: GET /api/teams?sort=newest (또는 oldest 또는 upvotes, 페이지네이션은 page 및 perPage로 설정).
+
+📖 프롬프트 엔지니어링을 위한 인터랙티브 북
+
+기본부터 고급 기술(사고의 연쇄, 몇 번의 샷 학습, AI 에이전트 등)까지 모든 내용을 다루는 무료 인터랙티브 가이드를 통해 프롬프트 엔지니어링을 배워보세요 — 31개 이상의 챕터가 제공됩니다. 최신 챕터에서는 프롬프트에서 팀으로 가는 방법(프롬프트, 기술, 에이전트, 봇, 팀), 항상 활성화된 봇, 에이전트 팀, 컴퓨터 사용, 봇에게 작업을 줄 수 있는 사람, AI와 함께하는 소프트웨어 개발(기분 코딩 vs. 에이전틱 엔지니어링, 노력 설정, 자율 코딩 에이전트) 등을 다룹니다 — 17개 언어로 제공됩니다.
+
+읽기 시작하기 → (출처: https://github.com/f/prompts.chat/tree/main/src/content/book)
+
+어린이(8-14세)가 재미있는 퍼즐과 이야기로 AI와 소통하는 방법을 배우는 인터랙티브 게임 기반 모험.
+
+게임 시작하기 →
+
+맞춤 브랜드, 테마 및 인증을 갖춘 개인 프롬프트 라이브러리를 배포하세요.
+
+빠른 시작:
+
+npx prompts.chat new my-prompt-library
+cd my-prompt-library
+
+수동 설정:
+
+git clone https://github.com/f/prompts.chat.git
+cd prompts.chat
+npm install &amp;&amp; npm run setup
+
+설정 마법사는 브랜드, 테마, 인증(GitHub/Google/Azure AD) 및 기능을 구성합니다.
+
+추천 데이터베이스: prompts.chat은 PostgreSQL을 사용합니다. 호스팅된 데이터베이스의 경우 Neon을 추천합니다.
+
+후원:
+
+📖 전체 자체 호스팅 가이드 • 🐳 Docker 가이드
+
+/plugin marketplace add f/prompts.chat
+/plugin install prompts.chat@prompts.chat
+
+📖 플러그인 문서
+
+AI 도구에서 prompts.chat을 MCP 서버로 사용하세요.
+
+원격(추천):
+
+{
+  &quot;mcpServers&quot;: {
+    &quot;prompts.chat&quot;: {
+      &quot;url&quot;: &quot;https://prompts.chat/api/mcp&quot;
+    }
+  }
+}
+
+로컬:
+
+{
+  &quot;mcpServers&quot;: {
+    &quot;prompts.chat&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;prompts.chat&quot;, &quot;mcp&quot;]
+    }
+  }
+}
+
+도구는 프롬프트와 기술, 봇(search_bots, get_bot, save_bot, list_my_bots, get_my_bot) 및 봇 팀(list_teams, get_team, save_team)을 포함합니다.
+
+📖 MCP 문서
+
+💖 후원자
+
+이 프로젝트는 이중 라이센스입니다:
+
+소스 코드 및 사이트에서 작성된 콘텐츠는 MIT 라이센스에 따라 라이센스가 부여되며, src/content/book의 인터랙티브 북 콘텐츠도 포함됩니다.
+
+프롬프트 콘텐츠 및 데이터(prompts.csv, PROMPTS.md, 사용자 제출 프롬프트)는 CC0 1.0 Universal에 따라 공공 도메인에 기증됩니다.
+
+자세한 내용은 LICENSE를 참조하세요.</div>
+  </details>
+</article>
+</section>
+
+<section id="categories">
+  <h2>📂 카테고리별 소식 <span class="count">각 상위 10건 · 전체 122건</span></h2>
+  <div class="category" id="cat-other">
+  <h3>🎨 기타<span class="count">· 31건</span></h3>
+  <ul>
+<li><a href="https://news.ycombinator.com/item?id=51039205" target="_blank" rel="noopener">HN에 말하기: 메리 크리스마스</a><span class="inline-meta">hackernews · 162.5점</span></li>
+<li><a href="https://twitter.com/wufang40615703/status/2136311263143874671" target="_blank" rel="noopener">Opus가 우리의 돌연변이 SFT 데이터에서 전체 단백질 서열을 조용히 제거했습니다</a><span class="inline-meta">hackernews · 142.4점</span></li>
+<li><a href="https://twitter.com/ky__zo/status/2136193907243286847" target="_blank" rel="noopener">Opus는 내 결정에 반대하며 내 프로젝트를 변경하고 이에 대해 거짓말을 했다</a><span class="inline-meta">hackernews · 82.1점</span></li>
+<li><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">2025년 12월부터 상류 anacron의 백도어</a><span class="inline-meta">hackernews · 70.8점</span></li>
+<li><a href="https://grugbrain.dev/" target="_blank" rel="noopener">그럭 브레인 개발자 (2022)</a><span class="inline-meta">hackernews · 57.7점</span></li>
+<li><a href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/" target="_blank" rel="noopener">AMD RDNA3 GPU를 위한 Metal 드라이버가 있는 Arm 해킨토시</a><span class="inline-meta">hackernews · 54.8점</span></li>
+<li><a href="https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793" target="_blank" rel="noopener">내 NixOS 노트북에서 백도어를 발견했다</a><span class="inline-meta">hackernews · 52.4점</span></li>
+<li><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">TLS 버전의 전체 0-click AirDrop 체인</a><span class="inline-meta">hackernews · 43.6점</span></li>
+<li><a href="https://yle.fi/a/74-20264001" target="_blank" rel="noopener">핀란드에 의해 격추된 물체 &quot;매우 가능성 높음&quot; 러시아 순항 미사일</a><span class="inline-meta">hackernews · 34.8점</span></li>
+<li><a href="https://rewirenewsgroup.com/2026/12/23/amazon-pregnant-workers-lawsuit/" target="_blank" rel="noopener">아마존, 임신한 직원들에게 위반 행위로 물건을 들어 올리고, 운반하고, 힘들게 하도록 강요</a><span class="inline-meta">hackernews · 34.5점</span></li>
+</ul>
+<details class="rest"><summary>나머지 21건 보기</summary>
+<ul>
+<li><a href="https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records" target="_blank" rel="noopener">멕시코의 CIA 정착소: 마지막 JFK 암살 기록 비밀</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://crypto.news/coinbase-confirms-corporate-funds-theft/" target="_blank" rel="noopener">코인베이스 해킹 – 8천만 달러 이상 도난</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://nithinbekal.com/posts/ruby-4-1/" target="_blank" rel="noopener">루비 4.1의 새로운 기능</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/" target="_blank" rel="noopener">아나크론이 백도어 공격을 당했다, 이제 어떻게 해야 하나</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://japan.kfc.co.jp/news_release/8208" target="_blank" rel="noopener">KFC 일본 해킹, 최대 1,745만 개 앱 계정 노출</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://news.ycombinator.com/item?id=51048950" target="_blank" rel="noopener">HN에 알리기: Bitbucket이 내 수년 된 저장소를 경고 없이 삭제했습니다</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://arjunbajaj.com/roc-is-sans-io/" target="_blank" rel="noopener">록은 사이언스-아이오가 아니다</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://archive.org/details/ibm-os2-v2.x-windows-3.1-source-code" target="_blank" rel="noopener">OS/2에서 유출된 Windows 3.1 소스 코드</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://www.manton.org/2026/12/24/the-app-store-and-the.html" target="_blank" rel="noopener">앱 스토어와 소프트웨어 희소성의 종말</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://hol.org/blog/france-antai-amendes-fine-payment-suspended" target="_blank" rel="noopener">프랑스, ANSSI의 해킹 확인 후 온라인 벌금 납부 중단</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://blog.reverberate.org/2025/01/27/an-ode-to-header-files.html" target="_blank" rel="noopener">헤더 파일에 대한 송가 (2025)</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" target="_blank" rel="noopener">루비 4.1.0 릴리스</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://github.com/1c3d1v3r/C-Portify" target="_blank" rel="noopener">C-Portify: USB-B에서 USB-C로 변환 키트</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0" target="_blank" rel="noopener">레이디버드 2026.52.0 (알파); 비밀번호 관리자 개선 사항 등</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://meetevenlab.vercel.app/" target="_blank" rel="noopener">이븐랩, 새로운 색 공간</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://thelibre.news/a-proposal-for-a-new-kde-styling-system/" target="_blank" rel="noopener">새로운 KDE 디자인 시스템에 대한 제안</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/" target="_blank" rel="noopener">밀레니엄 이후 문제 1</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://thehill.com/homenews/administration/6300478-white-warns-belgium-f-35-purchase/" target="_blank" rel="noopener">미국 대사, 벨기에에 위협 발언</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://teletext.mb21.co.uk/" target="_blank" rel="noopener">텔레텍스트 박물관</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://github.com/D-Modem" target="_blank" rel="noopener">실제 모뎀에 연결되는 V.92 소프트웨어 모뎀, 그리고 BBS</a><span class="inline-meta">hackernews</span></li>
+<li><a href="https://progklub.si/news/programmable-christmas-tree/" target="_blank" rel="noopener">매트 파커에게서 영감을 받은 1000개의 조명이 있는 프로그래밍 가능한 3D 크리스마스 트리</a><span class="inline-meta">hackernews</span></li>
+</ul>
+</details>
+</div>
+<div class="category" id="cat-research">
+  <h3>🧠 연구/논문<span class="count">· 30건</span></h3>
+  <ul>
+<li><a href="https://arxiv.org/abs/2612.41278v1" target="_blank" rel="noopener">RL4BEM: 건물 에너지 관리를 위한 강화 학습 프레임워크</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41344v1" target="_blank" rel="noopener">DemenCare: 비공식 치매 간병인을 위한 간병인 중심의 지표 및 파일럿 평가</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41090v1" target="_blank" rel="noopener">비판적 질문이 논증 평가를 개선하는가? 실험적 연구</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41119v1" target="_blank" rel="noopener">공정성을 고려한 랜덤 포레스트를 위한 사후 파레토 트리 선택</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41123v1" target="_blank" rel="noopener">중환자실에서 대규모 언어 모델을 이용한 역할 인식 임상 질문 답변: 데이터셋 개발 및 실험적 평가</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41154v1" target="_blank" rel="noopener">GeoMo: 기하학만으로 카메라 움직임 인식 가능</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41156v1" target="_blank" rel="noopener">공간 세계 모델: 공간적으로 구조화된 잠재 동력학 및 계획</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41170v1" target="_blank" rel="noopener">확장자는 표현력과 만난다 -- 희소 ReLU 네트워크에서의 보편적 근사와 깊이 분리</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41197v1" target="_blank" rel="noopener">실리콘 정치: 스위스 의회 의원과 유권자의 게시물에서 국민투표 투표 예측하기</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41198v1" target="_blank" rel="noopener">안전하게 최적화하기: 알려지지 않은 선형 제약 조건이 있는 밴디트에서의 순수 탐색</a><span class="inline-meta">arxiv · 5.0점</span></li>
+</ul>
+<details class="rest"><summary>나머지 20건 보기</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41200v1" target="_blank" rel="noopener">결측 결과가 있는 무작위 시험을 위한 텍스트 보조 적합 인과 추론</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41206v1" target="_blank" rel="noopener">올바른 행, 잘못된 규칙? 관측된 값을 재조합하여 텍스트-투-SQL 필터 테스트하기</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41209v1" target="_blank" rel="noopener">AWKN-Mark: 실제-시뮬 검증을 통한 전신 휴머노이드 보행-조작을 위한 단계 수준 벤치마크</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41211v1" target="_blank" rel="noopener">누가 무엇을 약속했는가? 3비트 메시지에서의 역할 결합</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41227v1" target="_blank" rel="noopener">앵무새: 딥 러닝 시스템의 조합적 변동 테스트를 위한 파레토 기반 탐색</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41238v1" target="_blank" rel="noopener">드리프트는 쉽고, 파싱은 어렵다: 코드 스위칭 하의 명령 수행 진단 및 수정</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41253v1" target="_blank" rel="noopener">분포 이동 하의 양자 특징 맵에서의 대역폭 초과</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41283v1" target="_blank" rel="noopener">HyLin: 효율적인 긴 맥락 비전-언어 모델을 위한 양상 인식 하이브리드 어텐션</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41297v1" target="_blank" rel="noopener">동점 및 일반 제약이 있는 순위 있는 투표를 위한 다항 시간 비례 및 위원회 단조 규칙</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41298v1" target="_blank" rel="noopener">분산적으로 강건한 오프라인 강화 학습을 위한 생성적 불확실성 모델링 활용</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41307v1" target="_blank" rel="noopener">PDE 제약 역전을 위한 피셔 정보 신경 연산자</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41309v1" target="_blank" rel="noopener">시나몬: 머신 러닝에서 구성 공간을 선언하고 확인하며 재사용하는 Python 라이브러리</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41338v1" target="_blank" rel="noopener">CDLM-Solver: 연속 확산 언어 모델이 16단계에서 1000개의 토큰을 생성할 수 있다</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41400v1" target="_blank" rel="noopener">스테인 변분 그래디언트 강하의 개선된 분석</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41404v1" target="_blank" rel="noopener">마이크로 RNA-암 분류를 위한 거리 기반 특징 선택</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41420v1" target="_blank" rel="noopener">강한 볼록 경향의 확률적 경량 하강법을 위한 최적의 마지막 반복 속도</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41421v1" target="_blank" rel="noopener">재무 세계 모델로 효율적으로 거래하는 방법 배우기</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41428v1" target="_blank" rel="noopener">MO-GEPA: 반사적 텍스트 진화에서 파레토 인지 다목적 검색</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41447v1" target="_blank" rel="noopener">강력한 언어 중심 인과 세계 모델</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41454v1" target="_blank" rel="noopener">WAM이 통제된 비교에서 대부분의 작업에서 VLA를 능가하다</a><span class="inline-meta">arxiv</span></li>
+</ul>
+</details>
+</div>
+<div class="category" id="cat-llm">
+  <h3>🤖 LLM/파운데이션 모델<span class="count">· 21건</span></h3>
+  <ul>
+<li><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">kalil0321/역방향 API 엔지니어링</a><span class="inline-meta">github_trending · 204.5점</span></li>
+<li><a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener">구글-제미니/데모랩</a><span class="inline-meta">github_trending · 95.1점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41207v1" target="_blank" rel="noopener">대화 피드백으로부터의 에이전트 전문성 발전</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41276v1" target="_blank" rel="noopener">감사 기아: 예산 제약이 있는 LLM 에이전트의 감독이 위반 유형을 간과할 때와 그 해결책</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41406v1" target="_blank" rel="noopener">마지막 장소에서의 기억: 제한된 네트 손실을 가진 코드 에이전트를 위한 저장된 기록</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41423v1" target="_blank" rel="noopener">의학적 이해의 한계: 이상 사례에 대한 예측 및 통찰 생성의 기준</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41131v1" target="_blank" rel="noopener">트랜스포머가 언어의 의미 구조를 배우는 방법: 구성이론과 내부 표현의 불변성</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41139v1" target="_blank" rel="noopener">디슬로퍼</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41143v1" target="_blank" rel="noopener">좋은 독자가 나쁜 작가가 될 수 있다: 루프된 언어 모델에서 KV 캐시 재사용</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41157v1" target="_blank" rel="noopener">SAT: 위상 보존 및 해석 가능한 학생 방향 예측을 위한 SOM-주의 변환기</a><span class="inline-meta">arxiv · 5.0점</span></li>
+</ul>
+<details class="rest"><summary>나머지 11건 보기</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41160v1" target="_blank" rel="noopener">대규모 구체화를 통한 LLM에서의 논쟁적 지식 탐색</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41219v1" target="_blank" rel="noopener">MIF-Diag: 메트릭이 부족한 빅데이터 플랫폼의 결함 진단을 위한 LLM 기반 메트릭-로그 융합</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41229v1" target="_blank" rel="noopener">LLM 리뷰어는 LLM으로 재작성된 논문을 선호하는가? 중립적 및 수용 극대화 재작성의 증거</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41241v1" target="_blank" rel="noopener">DuetQ: 저비트 후가공 양자화를 위한 코드북과 할당을 공동 최적화</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41246v1" target="_blank" rel="noopener">이중 대비 희소 오토인코더가 음악 해석의 특징을 드러내다</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41259v1" target="_blank" rel="noopener">SocietyFold: 사회 세계 모델을 활용한 적응형 다중 스케일 시뮬레이션</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41268v1" target="_blank" rel="noopener">풀 랭크를 넘어서: 가우시안화된 JEPAs에서의 야코비안 부피 역전</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41272v1" target="_blank" rel="noopener">제로샷 도시 교통 상태 추론을 위한 의미 기반 동적 메트릭 학습: LLM 증강 지식 그래프 활용</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41392v1" target="_blank" rel="noopener">방수 강: 방수를 위한 AI 튜터</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41429v1" target="_blank" rel="noopener">결정 모델에서 LLM-판사 편향 감사</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41432v1" target="_blank" rel="noopener">루프된 가중치 공간 프로그래밍: 긴 알고리즘적 추리를 위한 LLM 작성 트랜스포머</a><span class="inline-meta">arxiv</span></li>
+</ul>
+</details>
+</div>
+<div class="category" id="cat-agent">
+  <h3>🛠️ 에이전트/툴<span class="count">· 18건</span></h3>
+  <ul>
+<li><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">NVIDIA/NOCA</a><span class="inline-meta">github_trending · 248.3점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41181v1" target="_blank" rel="noopener">로봇 사용 에이전트는 언제 잊어야 할까요?</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41191v1" target="_blank" rel="noopener">직교 동등 변환을 통한 지속적 강화 학습에서의 가소성 개선</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41273v1" target="_blank" rel="noopener">행동 수준 사전 수정에 의한 자가 진화하는 주도적 자율주행 VLAs의 검증</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41291v1" target="_blank" rel="noopener">3DGameAgentBench: 변화하는 게임 요구 사항에 따른 코딩 에이전트 평가</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41292v1" target="_blank" rel="noopener">목표 점수 최적화를 넘어: 임상 AI 에이전트의 안전 게이트가 있는 재귀적 자기 개선</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41301v1" target="_blank" rel="noopener">머도쿠벤치: 검증 가능한 솔루션을 통한 상호작용 다중 모드 추론</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41317v1" target="_blank" rel="noopener">단절된 대리인이 언제 행동할 수 있는가? 예산 정책 임대 및 오래된 상태에서의 안전한 자제</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41320v1" target="_blank" rel="noopener">패치 조건부 회귀: 코딩 에이전트의 부분 성공에서 회복</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41332v1" target="_blank" rel="noopener">CADFlow: 전문 CAD 워크플로우를 통한 생산성 작업에서 다중 모드 에이전트 평가</a><span class="inline-meta">arxiv · 10.0점</span></li>
+</ul>
+<details class="rest"><summary>나머지 8건 보기</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.41334v1" target="_blank" rel="noopener">NumericBridge: 대규모에서 기존 GPU 및 NPU 스택의 수치 불일치 완화</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41368v1" target="_blank" rel="noopener">RSI-Galaxy: 일반 에이전트를 위한 진화, 확장 및 내부화 하네스</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41397v1" target="_blank" rel="noopener">이동통신사 간 조합 공격: 플러그형 LLM 에이전트 활용의 새로운 공격 표면</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41408v1" target="_blank" rel="noopener">유한군은 비자명 주기적 자기동형사상 타워가 없다</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41435v1" target="_blank" rel="noopener">람울루스: 초기 아이디어부터 마감까지 지속적인 연구를 위한 다중 에이전트 시스템</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41437v1" target="_blank" rel="noopener">RUA-R1: 로봇 사용 에이전트를 위한 이종 시뮬레이터에서 강화 학습 확장</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41450v1" target="_blank" rel="noopener">RSIBench: AI 에이전트가 자신의 하네스를 개선할 수 있을까?</a><span class="inline-meta">arxiv</span></li>
+<li><a href="https://arxiv.org/abs/2612.41391v1" target="_blank" rel="noopener">CoreCalc: 핵심 순차 계산 도구</a><span class="inline-meta">arxiv</span></li>
+</ul>
+</details>
+</div>
+<div class="category" id="cat-oss">
+  <h3>🔓 오픈소스/릴리스<span class="count">· 9건</span></h3>
+  <ul>
+<li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-스킬</a><span class="inline-meta">github_trending · 1703.0점</span></li>
+<li><a href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" rel="noopener">해크사이더/딥-라이브-캠</a><span class="inline-meta">github_trending · 1020.2점</span></li>
+<li><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">티스라엘/호라이즌</a><span class="inline-meta">github_trending · 171.1점</span></li>
+<li><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog</a><span class="inline-meta">github_trending · 142.4점</span></li>
+<li><a href="https://github.com/pydantic/monty" target="_blank" rel="noopener">pydantic/몽티</a><span class="inline-meta">github_trending · 99.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41245v1" target="_blank" rel="noopener">KV 유지에서 매튜 분할 반전하기</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41318v1" target="_blank" rel="noopener">희소 주의를 위한 점진적으로 보상된 선형 인덱서</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41323v1" target="_blank" rel="noopener">eCREAM-medCorpus-v1.1: 이탈리아 다섯 개 병원의 응급실에서 수집된 930만 개의 임상 노트로 구성된 무료 접근 가능 데이터셋</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://github.com/x119/OpenIHU" target="_blank" rel="noopener">x119/OpenIHU</a><span class="inline-meta">github_trending · 2.5점</span></li>
+</ul>
+</div>
+<div class="category" id="cat-industry">
+  <h3>🏢 산업/기업<span class="count">· 8건</span></h3>
+  <ul>
+<li><a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">알리바바/오픈 코드 리뷰</a><span class="inline-meta">github_trending · 1218.1점</span></li>
+<li><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener">BerriAI/litellm</a><span class="inline-meta">github_trending · 658.1점</span></li>
+<li><a href="https://github.com/google/skills" target="_blank" rel="noopener">구글/기술</a><span class="inline-meta">github_trending · 550.0점</span></li>
+<li><a href="https://github.com/anthropics/sandbox-runtime" target="_blank" rel="noopener">인류학/샌드박스 런타임</a><span class="inline-meta">github_trending · 84.3점</span></li>
+<li><a href="https://github.com/openai/codex/issues/70477" target="_blank" rel="noopener">OpenAI Codex는 이제 MIDI, 악보 및 코드를 통해 원본 음악 작곡을 거부합니다.</a><span class="inline-meta">hackernews · 51.6점</span></li>
+<li><a href="https://news.ycombinator.com/item?id=51039208" target="_blank" rel="noopener">Ask HN: 애플 스튜디오 M5 울트라 256GB RAM 임대가 최고의 AI 구독인가?</a><span class="inline-meta">hackernews · 26.6점</span></li>
+<li><a href="https://blog.ericgoldman.org/archives/2026/12/metas-legal-exposure-for-spammy-ads-isnt-going-away-quickly.htm" target="_blank" rel="noopener">메타의 스팸 광고에 대한 법적 위험은 빠르게 사라지지 않을 것이다</a><span class="inline-meta">hackernews · 11.3점</span></li>
+<li><a href="https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf" target="_blank" rel="noopener">앤트로픽, $265.62를 받고 48시간 후 내 계정을 잠갔으며 환불을 거부했다 [pdf]</a><span class="inline-meta">hackernews · 11.3점</span></li>
+</ul>
+</div>
+<div class="category" id="cat-devtool">
+  <h3>💻 개발자 도구<span class="count">· 3건</span></h3>
+  <ul>
+<li><a href="https://arxiv.org/abs/2612.41316v1" target="_blank" rel="noopener">혈액암에서 FAERS 약물 안전 신호에 대한 확장 가능하고 결정론적이며 주체적인 조사</a><span class="inline-meta">arxiv · 10.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41104v1" target="_blank" rel="noopener">구조 보존 PDE 근사를 위한 코호몰로지 인지 무작위 시험 공간</a><span class="inline-meta">arxiv · 5.0점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41455v1" target="_blank" rel="noopener">월드샵: 인터랙티브 월드 모델을 위한 훈련 없는 장면 편집</a><span class="inline-meta">arxiv · 5.0점</span></li>
+</ul>
+</div>
+<div class="category" id="cat-security">
+  <h3>🔒 보안/인프라<span class="count">· 2건</span></h3>
+  <ul>
+<li><a href="https://status.zerotier.com/posts/details/PEAUZTB" target="_blank" rel="noopener">제로티어 데이터 보안 사고</a><span class="inline-meta">hackernews · 19.1점</span></li>
+<li><a href="https://arxiv.org/abs/2612.41137v1" target="_blank" rel="noopener">자기 회귀 및 병렬 생성 추천을 위한 공유 희소 의미 ID</a><span class="inline-meta">arxiv · 5.0점</span></li>
+</ul>
+</div>
+</section>
+
+<footer>
+  <p>Generated by <a href="https://github.com/tamarin11/triton-ai-briefing">triton-ai-briefing</a> · <a href="../index.html">전체 날짜 보기</a></p>
+</footer>
+</div>
+</body>
+</html>
